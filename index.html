@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pancasila</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Kuis Pancasila</h1>
+        <p>Siapa yang paling Cepat & Tepat</p>
+        <p>20 Soal, 30 Detik/Soal</p>
+    </div>
+    
+    <div id="score-display-bar" class="hidden">
+        <div class="score-box player-1-score">
+            <h2>Tim A</h2>
+            <p id="score1" class="large-score">0</p>
+        </div>
+        <div class="score-separator">VS</div>
+        <div class="score-box player-2-score">
+            <h2>Tim B</h2>
+            <p id="score2" class="large-score">0</p>
+        </div>
+    </div>
+    <div id="start-screen">
+        <button onclick="startGame()">Mulai Kuis 20 Soal!</button>
+    </div>
+
+    <div id="quiz-area" class="split-screen hidden">
+        
+        <div class="player-column player-1-col" data-player="1">
+            <p class="q-counter">Soal Ke: <span id="q-count1">0 / 10</span></p> 
+
+            <div class="timer-display">
+                <div id="timer-bar-1" class="timer-bar"></div>
+                <p id="timer-text-1">30s</p>
+            </div>
+
+            <div class="question-box">
+                <p id="question-text-1">Tekan Mulai untuk melihat soal...</p>
+                <div id="options-container-1" class="options-container">
+                    <button class="option-btn" id="opt1A" onclick="checkAnswer(1, 'A')"></button>
+                    <button class="option-btn" id="opt1B" onclick="checkAnswer(1, 'B')"></button>
+                    <button class="option-btn" id="opt1C" onclick="checkAnswer(1, 'C')"></button>
+                    <button class="option-btn" id="opt1D" onclick="checkAnswer(1, 'D')"></button>
+                </div>
+                <p id="feedback-1" class="feedback-text"></p>
+            </div>
+        </div>
+
+        <div class="separator">VS</div>
+
+        <div class="player-column player-2-col" data-player="2">
+            <p class="q-counter">Soal Ke: <span id="q-count2">0 / 10</span></p>
+
+            <div class="timer-display">
+                <div id="timer-bar-2" class="timer-bar"></div>
+                <p id="timer-text-2">30s</p>
+            </div>
+
+            <div class="question-box">
+                <p id="question-text-2">Tekan Mulai untuk melihat soal...</p>
+                <div id="options-container-2" class="options-container">
+                    <button class="option-btn" id="opt2A" onclick="checkAnswer(2, 'A')"></button>
+                    <button class="option-btn" id="opt2B" onclick="checkAnswer(2, 'B')"></button>
+                    <button class="option-btn" id="opt2C" onclick="checkAnswer(2, 'C')"></button>
+                    <button class="option-btn" id="opt2D" onclick="checkAnswer(2, 'D')"></button>
+                </div>
+                <p id="feedback-2" class="feedback-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden">
+        <h2>🏆 Hasil Akhir Kuis 🏆</h2>
+        <p id="winner-message"></p>
+        <button onclick="resetGame()">Main Lagi</button>
+    </div>
+
+    <audio id="audio-correct" src="correct.mp3" preload="auto"></audio>
+    <audio id="audio-incorrect" src="incorrect.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
